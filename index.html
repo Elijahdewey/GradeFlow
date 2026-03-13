@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GradeFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg1: #e9ecf3;
+        --bg2: #dce6f2;
+        --ink: #1f2a37;
+        --muted: #516173;
+        --card: #ffffff;
+        --stroke: rgba(17, 24, 39, 0.08);
+        --shadow: 0 18px 40px rgba(17, 24, 39, 0.14);
+
+        --good: #b6f5c2;
+        --ok: #fff3b0;
+        --bad: #ffb3b3;
+        --unknown: #eef2f7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        color: var(--ink);
+        background: radial-gradient(1200px 600px at 20% 20%, #ffffff 0%, rgba(255, 255, 255, 0) 55%),
+          radial-gradient(900px 500px at 80% 10%, rgba(99, 102, 241, 0.12) 0%, rgba(99, 102, 241, 0) 60%),
+          linear-gradient(180deg, var(--bg1), var(--bg2));
+        padding: 24px;
+      }
+
+      .phone {
+        width: min(360px, 92vw);
+        background: var(--card);
+        border-radius: 26px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--stroke);
+        padding: 20px 18px 18px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .phone::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background: radial-gradient(600px 240px at 10% 0%, rgba(14, 165, 233, 0.12), transparent 60%),
+          radial-gradient(420px 220px at 100% 20%, rgba(34, 197, 94, 0.12), transparent 60%);
+        pointer-events: none;
+      }
+
+      .content {
+        position: relative;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .brandRow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: center;
+        margin: 6px 0 10px;
+      }
+
+      .schoolLogo {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        border: 1px solid rgba(17, 24, 39, 0.12);
+        background: radial-gradient(24px 24px at 30% 30%, rgba(37, 99, 235, 0.18), rgba(37, 99, 235, 0) 60%),
+          rgba(17, 24, 39, 0.05);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        flex: 0 0 auto;
+      }
+
+      .schoolLogo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .brandText {
+        min-width: 0;
+        text-align: left;
+        line-height: 1.1;
+      }
+
+      .schoolName {
+        font-weight: 900;
+        letter-spacing: 0.2px;
+        font-size: 13px;
+        color: #1d4ed8;
+        background: linear-gradient(90deg, #dc2626 0%, #1d4ed8 75%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 250px;
+      }
+
+      .appName {
+        margin-top: 3px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .logoActions {
+        display: none;
+      }
+
+      h1 {
+        margin: 6px 0 14px;
+        text-align: center;
+        font-size: 18px;
+        letter-spacing: 0.4px;
+      }
+
+      .subhead {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        margin: 0 0 14px;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 10px 0 14px;
+      }
+
+      .tab {
+        appearance: none;
+        border: 1px solid rgba(17, 24, 39, 0.12);
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--ink);
+        border-radius: 12px;
+        padding: 10px 10px;
+        font: inherit;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.2px;
+        cursor: pointer;
+        transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+      }
+
+      .tab[aria-selected="true"] {
+        background: rgba(17, 24, 39, 0.06);
+        border-color: rgba(17, 24, 39, 0.16);
+      }
+
+      .tab:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 18px rgba(17, 24, 39, 0.12);
+      }
+
+      .field {
+        margin: 10px 0;
+      }
+
+      label {
+        display: block;
+        font-weight: 700;
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.2px;
+        margin: 0 0 6px;
+      }
+
+      input[type="email"],
+      input[type="password"],
+      input[type="file"] {
+        width: 100%;
+        border: 1px solid rgba(17, 24, 39, 0.12);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font: inherit;
+        font-weight: 600;
+        font-size: 13px;
+        background: rgba(255, 255, 255, 0.95);
+        outline: none;
+      }
+
+      input[type="email"]:focus,
+      input[type="password"]:focus,
+      input[type="file"]:focus {
+        box-shadow: 0 10px 18px rgba(17, 24, 39, 0.12);
+        border-color: rgba(17, 24, 39, 0.22);
+      }
+
+      .rememberRow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 6px 0 2px;
+      }
+
+      .rememberRow label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-weight: 800;
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.2px;
+        cursor: pointer;
+      }
+
+      .rememberRow input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: #111827;
+      }
+
+      .btn {
+        width: 100%;
+        appearance: none;
+        border: 1px solid rgba(17, 24, 39, 0.12);
+        background: #111827;
+        color: #ffffff;
+        border-radius: 14px;
+        padding: 11px 12px;
+        font: inherit;
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+        transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+        margin-top: 10px;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 22px rgba(17, 24, 39, 0.18);
+        filter: brightness(1.04);
+      }
+
+      .btn:active {
+        transform: translateY(0px);
+        box-shadow: none;
+      }
+
+      .btnSmall {
+        width: auto;
+        padding: 8px 10px;
+        border-radius: 12px;
+        font-size: 11px;
+        margin: 0;
+      }
+
+      .error {
+        margin: 10px 0 0;
+        padding: 10px 10px;
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        background: rgba(239, 68, 68, 0.08);
+        border-radius: 12px;
+        color: #7f1d1d;
+        font-weight: 700;
+        font-size: 12px;
+      }
+
+      .hint {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid rgba(17, 24, 39, 0.12);
+        background: radial-gradient(18px 18px at 30% 30%, rgba(14, 165, 233, 0.25), rgba(14, 165, 233, 0) 65%),
+          rgba(17, 24, 39, 0.06);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 12px;
+        letter-spacing: 0.2px;
+        overflow: hidden;
+        flex: 0 0 auto;
+      }
+
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .who {
+        min-width: 0;
+      }
+
+      .who .email {
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .who .meta {
+        margin-top: 2px;
+        font-weight: 600;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      thead th {
+        padding: 10px 6px;
+        border-bottom: 1px solid rgba(17, 24, 39, 0.1);
+        text-align: left;
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.3px;
+      }
+
+      td {
+        padding: 10px 6px;
+        border-bottom: 1px solid rgba(17, 24, 39, 0.07);
+        font-size: 13px;
+      }
+
+      td:first-child {
+        color: var(--muted);
+        font-weight: 600;
+        letter-spacing: 0.2px;
+      }
+
+      td:last-child,
+      thead th:last-child {
+        text-align: right;
+      }
+
+      td:nth-child(2),
+      thead th:nth-child(2) {
+        text-align: right;
+      }
+
+      .teacher {
+        color: var(--ink);
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .grade {
+        width: 74px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border: 1px solid rgba(17, 24, 39, 0.08);
+        font-weight: 700;
+        font-size: 15px;
+        border-radius: 10px;
+        padding: 8px 10px;
+        transition: background-color 140ms ease;
+        background: var(--unknown);
+        user-select: none;
+      }
+
+      .gradeInput {
+        appearance: textfield;
+        -moz-appearance: textfield;
+        display: inline-flex;
+        color: var(--ink);
+      }
+
+      .gradeInput:disabled {
+        opacity: 1;
+        cursor: default;
+      }
+
+      .footer {
+        margin-top: 14px;
+      }
+
+      #avg {
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: 0.2px;
+      }
+
+      #avg small {
+        display: block;
+        margin-top: 4px;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.2px;
+      }
+
+      /* View-only: no interactive controls. */
+    </style>
+  </head>
+
+	  <body>
+	    <div class="phone">
+		      <div class="content">
+		        <section id="authView">
+		          <div class="brandRow" aria-label="School">
+		            <div class="schoolLogo" data-school-logo aria-hidden="true"></div>
+		            <div class="brandText">
+		              <div class="schoolName">Oklahoma Christian School</div>
+		              <div class="appName">GradeFlow</div>
+		            </div>
+		          </div>
+
+		          <p class="subhead">Sign in to view your grades.</p>
+
+		          <div class="tabs" role="tablist" aria-label="Account options">
+		            <button id="tabSignIn" class="tab" type="button" role="tab" aria-selected="true">
+		              Sign In
+		            </button>
+	            <button id="tabCreate" class="tab" type="button" role="tab" aria-selected="false">
+	              Create Account
+	            </button>
+	          </div>
+
+	          <form id="authForm" novalidate>
+	            <div class="field">
+	              <label for="email">Email</label>
+	              <input id="email" type="email" autocomplete="username" placeholder="you@example.com" required />
+	            </div>
+
+		            <div class="field">
+		              <label for="password">Password</label>
+		              <input
+		                id="password"
+		                type="password"
+		                autocomplete="current-password"
+		                placeholder="Choose a password"
+		                required
+		              />
+		            </div>
+
+		            <div class="rememberRow">
+		              <label for="rememberPw">
+		                <input id="rememberPw" type="checkbox" />
+		                Save password
+		              </label>
+		            </div>
+
+		            <div class="field hidden" id="photoField">
+		              <label for="photo">Profile picture (optional)</label>
+		              <input id="photo" type="file" accept="image/*" />
+		            </div>
+
+	            <button id="submitBtn" class="btn" type="submit">Sign In</button>
+	            <div id="authError" class="error hidden" role="alert"></div>
+	          </form>
+
+	          <p class="hint">
+	            This is a local demo login. Your account is saved only in this browser (not a real school login).
+	          </p>
+		        </section>
+
+		        <section id="portalView" class="hidden">
+		          <div class="brandRow" aria-label="School">
+		            <div class="schoolLogo" data-school-logo aria-hidden="true"></div>
+		            <div class="brandText">
+		              <div class="schoolName">Oklahoma Christian School</div>
+		              <div class="appName">GradeFlow</div>
+		            </div>
+		          </div>
+
+		          <div class="topbar">
+		            <div class="profile">
+		              <div class="avatar" id="avatar" aria-hidden="true"></div>
+		              <div class="who">
+	                <div class="email" id="whoEmail"></div>
+	                <div class="meta">Signed in</div>
+	              </div>
+	            </div>
+	            <button id="logoutBtn" class="btn btnSmall" type="button">Log out</button>
+	          </div>
+
+	          <h1>My Grades</h1>
+	          <p class="subhead">View-only grades.</p>
+
+	          <table aria-label="Grades">
+	            <thead>
+	              <tr>
+	                <th scope="col">Subject</th>
+	                <th scope="col">Grade</th>
+	                <th scope="col">Instructor</th>
+	              </tr>
+	            </thead>
+	            <tbody>
+		              <tr>
+		                <td>Bible</td>
+		                <td>
+		                  <input class="grade gradeInput" id="bible" value="92" inputmode="numeric" />
+		                </td>
+		                <td class="teacher">Stukey, Tyler</td>
+		              </tr>
+		              <tr>
+		                <td>English</td>
+		                <td>
+		                  <input class="grade gradeInput" id="english" value="94" inputmode="numeric" />
+		                </td>
+		                <td class="teacher">Anderson, Audra</td>
+		              </tr>
+		              <tr>
+		                <td>Geography</td>
+		                <td>
+		                  <input class="grade gradeInput" id="geo" value="98" inputmode="numeric" />
+		                </td>
+		                <td class="teacher">O'Steen, Ashley</td>
+		              </tr>
+		              <tr>
+		                <td>Life Science</td>
+		                <td>
+		                  <input class="grade gradeInput" id="science" value="89" inputmode="numeric" />
+		                </td>
+		                <td class="teacher">Ladner, Katelyn</td>
+		              </tr>
+		              <tr>
+		                <td>Math</td>
+		                <td>
+		                  <input class="grade gradeInput" id="math" value="95" inputmode="numeric" />
+		                </td>
+		                <td class="teacher">Cato, Stacy</td>
+		              </tr>
+	            </tbody>
+	          </table>
+
+		          <div class="footer">
+		            <div id="avg" aria-live="polite"></div>
+		            <div style="display: flex; gap: 10px; margin-top: 12px">
+		              <button id="setBtn" class="tab" type="button">Set</button>
+		              <button id="unlockBtn" class="tab hidden" type="button">Unlock</button>
+		            </div>
+		          </div>
+		        </section>
+	      </div>
+	    </div>
+
+			    <script>
+			      const BUILTIN_SCHOOL_LOGO_SRC = "ocs-logo.png";
+
+			      // Multi-user storage
+			      const STORAGE_USERS = "gradeflow:users:v1";
+			      const STORAGE_ACTIVE_EMAIL = "gradeflow:activeEmail:v1";
+
+			      // Legacy single-user storage (migration)
+			      const STORAGE_ACCOUNT_LEGACY = "gradeflow:account:v1";
+			      const STORAGE_SESSION_LEGACY = "gradeflow:session:v1";
+
+			      const DEFAULT_GRADES = { bible: 92, english: 94, geo: 98, science: 89, math: 95 };
+
+			      function $(id) {
+			        return document.getElementById(id);
+			      }
+
+			      function show(el) {
+			        el.classList.remove("hidden");
+			      }
+
+			      function hide(el) {
+			        el.classList.add("hidden");
+			      }
+
+			      function setError(message) {
+			        const el = $("authError");
+			        if (!message) {
+			          hide(el);
+			          el.textContent = "";
+			          return;
+			        }
+			        el.textContent = message;
+			        show(el);
+			      }
+
+			      function normalizeEmail(email) {
+			        return String(email || "").trim().toLowerCase();
+			      }
+
+			      function loadUsers() {
+			        // Migrate older single-user save if present.
+			        try {
+			          const existingUsers = localStorage.getItem(STORAGE_USERS);
+			          if (!existingUsers) {
+			            const legacyRaw = localStorage.getItem(STORAGE_ACCOUNT_LEGACY);
+			            if (legacyRaw) {
+			              const legacy = JSON.parse(legacyRaw);
+			              if (legacy && typeof legacy === "object" && typeof legacy.email === "string") {
+			                const email = normalizeEmail(legacy.email);
+			                const migrated = {
+			                  email,
+			                  password: typeof legacy.password === "string" ? legacy.password : undefined,
+			                  passwordHash: typeof legacy.passwordHash === "string" ? legacy.passwordHash : undefined,
+			                  photoDataUrl: typeof legacy.photoDataUrl === "string" ? legacy.photoDataUrl : null,
+			                  grades: { ...DEFAULT_GRADES },
+			                  locked: false,
+			                };
+			                const users = { [email]: migrated };
+			                localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+			                if (localStorage.getItem(STORAGE_SESSION_LEGACY) === "1") {
+			                  localStorage.setItem(STORAGE_ACTIVE_EMAIL, email);
+			                }
+			              }
+			            }
+			          }
+			        } catch {
+			          // ignore migration errors
+			        }
+
+			        try {
+			          const raw = localStorage.getItem(STORAGE_USERS);
+			          if (!raw) return {};
+			          const parsed = JSON.parse(raw);
+			          if (!parsed || typeof parsed !== "object") return {};
+			          return parsed;
+			        } catch {
+			          return {};
+			        }
+			      }
+
+			      function saveUsers(users) {
+			        localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+			      }
+
+			      function getUser(users, email) {
+			        const key = normalizeEmail(email);
+			        const u = users[key];
+			        if (!u || typeof u !== "object") return null;
+			        if (typeof u.email !== "string") return null;
+			        const hasPassword = typeof u.password === "string";
+			        const hasHash = typeof u.passwordHash === "string";
+			        if (!hasPassword && !hasHash) return null;
+			        if (!u.grades || typeof u.grades !== "object") u.grades = { ...DEFAULT_GRADES };
+			        if (typeof u.locked !== "boolean") u.locked = false;
+			        return u;
+			      }
+
+			      function setActiveEmail(emailOrNull) {
+			        if (!emailOrNull) localStorage.removeItem(STORAGE_ACTIVE_EMAIL);
+			        else localStorage.setItem(STORAGE_ACTIVE_EMAIL, normalizeEmail(emailOrNull));
+			      }
+
+			      function getActiveEmail() {
+			        return normalizeEmail(localStorage.getItem(STORAGE_ACTIVE_EMAIL) || "");
+			      }
+
+			      function clampScore(value) {
+			        const raw = String(value ?? "").trim();
+			        if (!raw) return null;
+			        const parsed = Number(raw);
+			        if (!Number.isFinite(parsed)) return null;
+			        return Math.max(0, Math.min(100, Math.round(parsed)));
+			      }
+
+			      function letterForAverage(avg) {
+			        if (avg >= 90) return "A";
+			        if (avg >= 80) return "B";
+			        if (avg >= 70) return "C";
+			        if (avg >= 60) return "D";
+			        return "F";
+			      }
+
+			      function colorForScore(score) {
+			        if (score === null) return "var(--unknown)";
+			        if (score >= 90) return "var(--good)";
+			        if (score >= 80) return "var(--ok)";
+			        return "var(--bad)";
+			      }
+
+			      function getGradeInputs() {
+			        return Array.from(document.querySelectorAll(".gradeInput"));
+			      }
+
+			      function readScoresFromInputs() {
+			        const scores = {};
+			        for (const input of getGradeInputs()) scores[input.id] = clampScore(input.value);
+			        return scores;
+			      }
+
+			      function writeGradesToInputs(grades) {
+			        for (const input of getGradeInputs()) {
+			          const score = clampScore(grades ? grades[input.id] : null);
+			          input.value = score === null ? "" : String(score);
+			        }
+			      }
+
+			      function configureGradeInputs(onChange) {
+			        for (const input of getGradeInputs()) {
+			          input.type = "number";
+			          input.min = "0";
+			          input.max = "100";
+			          input.step = "1";
+			          input.autocomplete = "off";
+			          input.spellcheck = false;
+			          input.oninput = onChange;
+			          input.onchange = () => {
+			            const snapped = clampScore(input.value);
+			            input.value = snapped === null ? "" : String(snapped);
+			            onChange();
+			          };
+			        }
+			      }
+
+			      function updateGradesUI(locked) {
+			        const scores = readScoresFromInputs();
+			        for (const input of getGradeInputs()) {
+			          input.style.background = colorForScore(scores[input.id]);
+			          input.disabled = !!locked;
+			        }
+
+			        const validScores = Object.values(scores).filter((s) => typeof s === "number");
+			        const avgEl = $("avg");
+			        if (validScores.length === 0) {
+			          avgEl.innerHTML = 'Average: --<small>Letter: --</small>';
+			          return;
+			        }
+			        const average = validScores.reduce((a, b) => a + b, 0) / validScores.length;
+			        const letter = letterForAverage(average);
+			        avgEl.innerHTML = `Average: ${average.toFixed(1)}<small>Letter: ${letter}</small>`;
+			      }
+
+			      function setTab(mode) {
+			        const isCreate = mode === "create";
+			        $("tabSignIn").setAttribute("aria-selected", isCreate ? "false" : "true");
+			        $("tabCreate").setAttribute("aria-selected", isCreate ? "true" : "false");
+			        $("submitBtn").textContent = isCreate ? "Create Account" : "Sign In";
+			        $("password").setAttribute("autocomplete", isCreate ? "new-password" : "current-password");
+			        if (isCreate) show($("photoField"));
+			        else hide($("photoField"));
+			        setError("");
+			      }
+
+			      function renderAvatar(user) {
+			        const avatar = $("avatar");
+			        avatar.textContent = "";
+			        if (user && typeof user.photoDataUrl === "string" && user.photoDataUrl.startsWith("data:")) {
+			          const img = document.createElement("img");
+			          img.alt = "Profile picture";
+			          img.src = user.photoDataUrl;
+			          avatar.appendChild(img);
+			          return;
+			        }
+			        const email = (user && typeof user.email === "string" ? user.email : "").trim();
+			        avatar.textContent = email ? email[0].toUpperCase() : "U";
+			      }
+
+			      function showPortal(user, users) {
+			        hide($("authView"));
+			        show($("portalView"));
+			        $("whoEmail").textContent = user.email;
+			        renderAvatar(user);
+
+			        writeGradesToInputs(user.grades || DEFAULT_GRADES);
+
+			        const persist = () => {
+			          if (user.locked) {
+			            updateGradesUI(true);
+			            return;
+			          }
+			          user.grades = { ...user.grades, ...readScoresFromInputs() };
+			          users[normalizeEmail(user.email)] = user;
+			          saveUsers(users);
+			          updateGradesUI(false);
+			        };
+
+			        configureGradeInputs(persist);
+			        updateGradesUI(user.locked);
+
+			        const setBtn = $("setBtn");
+			        const unlockBtn = $("unlockBtn");
+			        const syncButtons = () => {
+			          if (user.locked) {
+			            hide(setBtn);
+			            show(unlockBtn);
+			          } else {
+			            show(setBtn);
+			            hide(unlockBtn);
+			          }
+			        };
+			        syncButtons();
+
+			        setBtn.onclick = () => {
+			          user.locked = true;
+			          users[normalizeEmail(user.email)] = user;
+			          saveUsers(users);
+			          updateGradesUI(true);
+			          syncButtons();
+			        };
+
+			        unlockBtn.onclick = () => {
+			          user.locked = false;
+			          users[normalizeEmail(user.email)] = user;
+			          saveUsers(users);
+			          updateGradesUI(false);
+			          syncButtons();
+			        };
+			      }
+
+			      function showAuth() {
+			        show($("authView"));
+			        hide($("portalView"));
+			        setError("");
+			        $("password").value = "";
+			      }
+
+			      async function readPhotoAsDataUrl(file) {
+			        if (!file) return null;
+			        if (!file.type || !file.type.startsWith("image/")) return null;
+			        if (file.size > 2_000_000) return null; // keep it small for localStorage
+			        return await new Promise((resolve, reject) => {
+			          const reader = new FileReader();
+			          reader.onerror = () => reject(new Error("Could not read photo"));
+			          reader.onload = () => resolve(String(reader.result || ""));
+			          reader.readAsDataURL(file);
+			        });
+			      }
+
+			      function validateEmail(email) {
+			        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+			      }
+
+			      function renderSchool(school) {
+			        const name = (school && typeof school.name === "string" ? school.name : "Oklahoma Christian School").trim();
+			        for (const el of document.querySelectorAll(".schoolName")) {
+			          el.textContent = name || "Oklahoma Christian School";
+			        }
+			        for (const slot of document.querySelectorAll("[data-school-logo]")) {
+			          slot.textContent = "";
+			          const img = document.createElement("img");
+			          img.alt = "School logo";
+			          img.src = BUILTIN_SCHOOL_LOGO_SRC;
+			          img.onerror = () => {
+			            slot.textContent = "OC";
+			          };
+			          slot.appendChild(img);
+			        }
+			      }
+
+			      function bytesToHex(bytes) {
+			        let out = "";
+			        for (const b of bytes) out += b.toString(16).padStart(2, "0");
+			        return out;
+			      }
+
+			      async function hashPassword(email, password) {
+			        if (!globalThis.crypto || !globalThis.crypto.subtle || typeof TextEncoder === "undefined") return null;
+			        const normalized = normalizeEmail(email);
+			        const data = new TextEncoder().encode(`${normalized}:${password}`);
+			        const hash = await globalThis.crypto.subtle.digest("SHA-256", data);
+			        return bytesToHex(new Uint8Array(hash));
+			      }
+
+			      function main() {
+			        const users = loadUsers();
+			        const activeEmail = getActiveEmail();
+			        const activeUser = activeEmail ? getUser(users, activeEmail) : null;
+			        const shouldShowPortal = !!activeUser;
+
+			        renderSchool({ name: "Oklahoma Christian School" });
+
+			        // Default tab: if there are any users, start on Sign In; otherwise Create Account.
+			        setTab(Object.keys(users).length ? "signin" : "create");
+
+			        $("tabSignIn").addEventListener("click", () => setTab("signin"));
+			        $("tabCreate").addEventListener("click", () => setTab("create"));
+
+			        if (activeUser) {
+			          $("email").value = activeUser.email;
+			          $("rememberPw").checked = typeof activeUser.password === "string";
+			          if ($("rememberPw").checked) $("password").value = activeUser.password;
+			        }
+
+			        $("logoutBtn").addEventListener("click", () => {
+			          setActiveEmail(null);
+			          showAuth();
+			          setTab("signin");
+			        });
+
+			        $("authForm").addEventListener("submit", async (e) => {
+			          e.preventDefault();
+			          setError("");
+
+			          const mode = $("tabCreate").getAttribute("aria-selected") === "true" ? "create" : "signin";
+			          const email = normalizeEmail($("email").value);
+			          const password = String($("password").value || "");
+			          const rememberPw = $("rememberPw").checked;
+
+			          if (!validateEmail(email)) return setError("Enter a valid email address.");
+			          if (password.length < 4) return setError("Password must be at least 4 characters.");
+
+			          const existing = getUser(users, email);
+
+			          if (mode === "create") {
+			            if (existing) return setError("Account already exists. Click Sign In.");
+
+			            const photoFile = $("photo").files && $("photo").files[0] ? $("photo").files[0] : null;
+			            let photoDataUrl = null;
+			            try {
+			              photoDataUrl = await readPhotoAsDataUrl(photoFile);
+			            } catch {
+			              return setError("Could not read that photo. Try a different image.");
+			            }
+			            if (photoFile && !photoDataUrl) return setError("Photo must be an image under 2MB.");
+
+			            const passwordHash = await hashPassword(email, password);
+			            const user = {
+			              email,
+			              passwordHash,
+			              photoDataUrl,
+			              grades: { ...DEFAULT_GRADES },
+			              locked: false,
+			            };
+			            if (rememberPw || !passwordHash) user.password = password;
+
+			            users[email] = user;
+			            saveUsers(users);
+			            // Don't auto-sign-in after creating an account.
+			            // Switch to Sign In so the user can just press it.
+			            setTab("signin");
+			            $("email").value = email;
+			            setError("Account created. Click Sign In.");
+			            return;
+			          }
+
+			          if (!existing) return setError("No account found. Click Create Account first.");
+
+			          if (typeof existing.password === "string") {
+			            if (existing.password !== password) return setError("Wrong password.");
+			          } else if (typeof existing.passwordHash === "string") {
+			            const attemptHash = await hashPassword(email, password);
+			            if (!attemptHash) return setError("This browser can't verify a saved login. Use Create Account again.");
+			            if (existing.passwordHash !== attemptHash) return setError("Wrong password.");
+			          } else {
+			            return setError("Account data is missing. Use Create Account again.");
+			          }
+
+			          if (typeof existing.passwordHash !== "string") {
+			            const migratedHash = await hashPassword(email, password);
+			            if (migratedHash) existing.passwordHash = migratedHash;
+			          }
+			          if (rememberPw) existing.password = password;
+			          else delete existing.password;
+			          users[email] = existing;
+			          saveUsers(users);
+
+			          setActiveEmail(email);
+			          showPortal(existing, users);
+			        });
+
+			        if (shouldShowPortal) showPortal(activeUser, users);
+			        else showAuth();
+			      }
+
+			      main();
+			    </script>
+	  </body>
+</html>
